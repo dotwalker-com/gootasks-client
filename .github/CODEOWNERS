@@ -1,0 +1,19 @@
+# CODEOWNERS
+
+# These owners will be automatically requested for review on any pull request.
+# Lines starting with `#` are comments. Order matters: later patterns override earlier ones.
+
+# Default owners for everything in the repo
+*       @dotwalker-com/maintainers
+
+# Public API surface — requires architect approval
+/src/index.ts              @dotwalker-com/architects
+/src/api/                  @dotwalker-com/architects
+/src/auth/                 @dotwalker-com/architects
+/src/cache/                @dotwalker-com/architects
+/src/errors/               @dotwalker-com/architects
+
+# Release process
+/RELEASE.md                @dotwalker-com/architects
+/package.json              @dotwalker-com/maintainers
+/CHANGELOG.md              @dotwalker-com/maintainers

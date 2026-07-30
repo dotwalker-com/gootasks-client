@@ -1,0 +1,70 @@
+{
+  "name": "@dotwalker-com/gootasks-client",
+  "version": "0.1.0-rc.1",
+  "description": "Browser-first TypeScript client for the Google Tasks API. Zero runtime dependencies, RFC 3339 validation, rate limiting with Retry-After, swappable cache and auth providers.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "test:silent": "vitest run --silent --reporter=dot --passWithNoTests",
+    "prepublishOnly": "pnpm run lint && pnpm run type-check && pnpm run test && pnpm run build"
+  },
+  "keywords": [
+    "google-tasks",
+    "google",
+    "tasks",
+    "api",
+    "client",
+    "rest",
+    "typescript",
+    "browser",
+    "isomorphic"
+  ],
+  "sideEffects": false,
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "msw"],
+    "overrides": {
+      "minimatch": "^10.0.0"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "minimatch": "10"
+      }
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^20.19.27",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.39.2",
+    "msw": "^2.12.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.2.4"
+  }
+}
