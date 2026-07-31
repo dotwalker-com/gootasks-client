@@ -36,9 +36,9 @@ export type {
   GoogleTaskUpdateRequest,
   GetTasksOptions,
   GetTasksResult,
-} from './api/types';
+} from './api/types.js';
 
-export { DEFAULT_GET_TASKS_FIELDS, isGoogleTask, isGoogleTaskList } from './api/types';
+export { DEFAULT_GET_TASKS_FIELDS, isGoogleTask, isGoogleTaskList } from './api/types.js';
 
 // =============================================================================
 // Public error surface (Phase 3)
@@ -54,38 +54,38 @@ export {
   ApiError,
   createErrorFromResponse,
   isRetryableError,
-} from './errors';
+} from './errors/index.js';
 
-export type { CreateErrorContext } from './errors';
+export type { CreateErrorContext } from './errors/index.js';
 
 // =============================================================================
 // Public auth + rate-limit + utility surface (Phase 4)
 // =============================================================================
 
-export type { AuthProvider } from './auth/auth-provider';
+export type { AuthProvider } from './auth/auth-provider.js';
 
-export type { RateLimitConfig, BackoffOptions } from './utils/rate-limiter';
-export { DEFAULT_RATE_LIMIT_CONFIG, parseRetryAfterHeader, calculateBackoffWithJitter } from './utils/rate-limiter';
+export type { RateLimitConfig, BackoffOptions } from './utils/rate-limiter.js';
+export { DEFAULT_RATE_LIMIT_CONFIG, parseRetryAfterHeader, calculateBackoffWithJitter } from './utils/rate-limiter.js';
 
-export { isValidRfc3339, appendValidatedDateParam } from './utils/rfc3339';
+export { isValidRfc3339, appendValidatedDateParam } from './utils/rfc3339.js';
 
-export { sleep } from './utils/sleep';
+export { sleep } from './utils/sleep.js';
 
 // =============================================================================
 // Public cache surface (Phase 5)
 // =============================================================================
 
-export type { CacheProvider } from './cache/cache-provider';
-export { MemoryCache } from './cache/memory-cache';
+export type { CacheProvider } from './cache/cache-provider.js';
+export { MemoryCache } from './cache/memory-cache.js';
 
 // =============================================================================
 // Public API surface (Phase 6)
 // =============================================================================
 
-export { TasksApi } from './api/tasks-api';
-export type { TasksApiOptions } from './api/tasks-api';
-export { TaskListsApi } from './api/task-lists-api';
-export { TasksApiMethods } from './api/tasks-api-methods';
+export { TasksApi } from './api/tasks-api.js';
+export type { TasksApiOptions } from './api/tasks-api.js';
+export { TaskListsApi } from './api/task-lists-api.js';
+export { TasksApiMethods } from './api/tasks-api-methods.js';
 
 export {
   configure,
@@ -93,7 +93,7 @@ export {
   setDefaultClient,
   resetDefaultClient,
   hasDefaultClient,
-} from './api/configure';
+} from './api/configure.js';
 
 export {
   getTaskLists,
@@ -109,4 +109,4 @@ export {
   deleteTask,
   moveTask,
   clearCompletedTasks,
-} from './api/standalone-wrappers';
+} from './api/standalone-wrappers.js';

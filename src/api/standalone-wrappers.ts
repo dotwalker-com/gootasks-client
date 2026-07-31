@@ -18,8 +18,8 @@
  * client once at app init via `configure({ auth })`.
  */
 
-import type { GetTasksOptions, GetTasksResult, GoogleTask, GoogleTaskList } from './types';
-import { getDefaultClient } from './configure';
+import type { GetTasksOptions, GetTasksResult, GoogleTask, GoogleTaskList } from './types.js';
+import { getDefaultClient } from './configure.js';
 
 // =============================================================================
 // Task lists

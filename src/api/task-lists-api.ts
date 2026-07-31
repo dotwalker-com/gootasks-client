@@ -11,9 +11,9 @@
  *     invalidate `google_task_lists` so subsequent reads see fresh data.
  */
 
-import type { CacheProvider } from '../cache/cache-provider';
-import { type GoogleTaskList } from './types';
-import type { AuthenticatedFetchClient } from '../utils/fetch-client';
+import type { CacheProvider } from '../cache/cache-provider.js';
+import { type GoogleTaskList } from './types.js';
+import type { AuthenticatedFetchClient } from '../utils/fetch-client.js';
 
 const BASE_URL = 'https://tasks.googleapis.com/tasks/v1';
 

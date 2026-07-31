@@ -17,16 +17,16 @@
  * code used (which bypassed retry).
  */
 
-import type { CacheProvider } from '../cache/cache-provider';
+import type { CacheProvider } from '../cache/cache-provider.js';
 import {
   DEFAULT_GET_TASKS_FIELDS,
   type GoogleTask,
   type GoogleTasksResponse,
   type GetTasksOptions,
   type GetTasksResult,
-} from './types';
-import type { AuthenticatedFetchClient } from '../utils/fetch-client';
-import { appendValidatedDateParam } from '../utils/rfc3339';
+} from './types.js';
+import type { AuthenticatedFetchClient } from '../utils/fetch-client.js';
+import { appendValidatedDateParam } from '../utils/rfc3339.js';
 
 const BASE_URL = 'https://tasks.googleapis.com/tasks/v1';
 

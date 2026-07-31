@@ -13,7 +13,7 @@
  * entries never leak into another.
  */
 
-import type { CacheProvider } from './cache-provider';
+import type { CacheProvider } from './cache-provider.js';
 
 interface CacheEntry {
   value: unknown;

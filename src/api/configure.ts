@@ -18,11 +18,11 @@
  * which keeps configuration local.
  */
 
-import type { AuthProvider } from '../auth/auth-provider';
-import type { CacheProvider } from '../cache/cache-provider';
-import { GoogleTasksApiError } from '../errors';
-import type { TasksApiOptions } from './tasks-api';
-import { TasksApi } from './tasks-api';
+import type { AuthProvider } from '../auth/auth-provider.js';
+import type { CacheProvider } from '../cache/cache-provider.js';
+import { GoogleTasksApiError } from '../errors/index.js';
+import type { TasksApiOptions } from './tasks-api.js';
+import { TasksApi } from './tasks-api.js';
 
 let defaultClient: TasksApi | undefined;
 

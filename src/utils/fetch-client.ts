@@ -11,19 +11,19 @@
  * cache (see Kanbris adapter in Phase 9.2).
  */
 
-import type { AuthProvider } from '../auth/auth-provider';
+import type { AuthProvider } from '../auth/auth-provider.js';
 import {
   type CreateErrorContext,
   GoogleTasksApiError,
   createErrorFromResponse,
-} from '../errors';
+} from '../errors/index.js';
 import {
   DEFAULT_RATE_LIMIT_CONFIG,
   type RateLimitConfig,
   calculateBackoffWithJitter,
   parseRetryAfterHeader,
-} from './rate-limiter';
-import { sleep } from './sleep';
+} from './rate-limiter.js';
+import { sleep } from './sleep.js';
 
 export interface AuthenticatedFetchClientOptions {
   /** Auth provider that supplies the Bearer token. */

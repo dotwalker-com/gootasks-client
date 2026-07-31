@@ -15,13 +15,13 @@
  * just thin delegators to a configured instance.
  */
 
-import type { AuthProvider } from '../auth/auth-provider';
-import type { CacheProvider } from '../cache/cache-provider';
-import { MemoryCache } from '../cache/memory-cache';
-import type { RateLimitConfig } from '../utils/rate-limiter';
-import { AuthenticatedFetchClient } from '../utils/fetch-client';
-import { TaskListsApi } from './task-lists-api';
-import { TasksApiMethods } from './tasks-api-methods';
+import type { AuthProvider } from '../auth/auth-provider.js';
+import type { CacheProvider } from '../cache/cache-provider.js';
+import { MemoryCache } from '../cache/memory-cache.js';
+import type { RateLimitConfig } from '../utils/rate-limiter.js';
+import { AuthenticatedFetchClient } from '../utils/fetch-client.js';
+import { TaskListsApi } from './task-lists-api.js';
+import { TasksApiMethods } from './tasks-api-methods.js';
 
 export interface TasksApiOptions {
   /** Auth provider supplying the Bearer token for each request. */

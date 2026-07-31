@@ -9,6 +9,31 @@ Until `v1.0.0` is reached, **any minor bump MAY include breaking changes**.
 
 ---
 
+## [0.1.0-rc.1.1] — 2026-07-31
+
+Patch release fixing the ESM publishing bug discovered during Kanbris
+dogfooding (Phase 9.1).
+
+### Fixed
+
+- **Extensionless relative imports** — all `from './types'` etc. now include
+  `.js` extension (`from './types.js'`). Node's native ESM loader rejects
+  extensionless imports; this caused runtime errors when Kanbris ran unit
+  tests against the published package. Webpack/turbopack handled it fine
+  (production builds worked), but the fix ensures compatibility with all
+  ESM consumers.
+
+### Migration from rc.1
+
+```bash
+pnpm add @dotwalker-com/gootasks-client@0.1.0-rc.1.1 --save-exact
+```
+
+If you added `server.deps.inline` to your vitest config as a workaround,
+you can now remove it.
+
+---
+
 ## [0.1.0-rc.1] — 2026-07-30
 
 First release candidate. Extracted from the Kanbris app's production-tested
