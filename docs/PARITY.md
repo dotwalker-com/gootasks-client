@@ -9,6 +9,8 @@ every behavior added. It exists to:
 2. Catch unintended regressions — every `intentional change` line was a
    conscious decision; future drift should be visible in this file.
 
+For Google Tasks API endpoint coverage, see [COVERAGE.md](../COVERAGE.md).
+
 ## Legend
 
 - **PRESERVED** — behavior is identical to the original Kanbris code.

@@ -215,4 +215,6 @@ See [RELEASE.md](./RELEASE.md) for the release checklist and security policy.
 
 ## Related
 
+- [COVERAGE.md](./COVERAGE.md) — Google Tasks API endpoint coverage matrix.
+- [docs/PARITY.md](./docs/PARITY.md) — behavioral parity matrix vs the original Kanbris code.
 - [kanbris-app](https://github.com/dotwalker-com/kanbris-app) — the kanban app that consumes this library (dogfooding).

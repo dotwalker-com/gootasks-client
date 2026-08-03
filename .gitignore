@@ -34,3 +34,7 @@ Thumbs.db
 
 # Test artifacts
 .vitest-cache/
+
+# Kilo (AI agent config, rules, memory bank)
+.kilo/
+memory-bank/

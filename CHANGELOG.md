@@ -9,6 +9,31 @@ Until `v1.0.0` is reached, **any minor bump MAY include breaking changes**.
 
 ---
 
+## [0.1.0-rc.2] — 2026-08-03
+
+Correctness fixes identified during API coverage audit.
+
+### Fixed
+
+- **Network error retry** — `AuthenticatedFetchClient` now retries on fetch
+  `TypeError` (network failures) with exponential backoff, matching the
+  `retryable: true` flag already set on `NETWORK_ERROR`. Previously network
+  errors were thrown immediately despite being marked retryable.
+- **`tasks.insert` query params** — `parent` and `previous` are now sent as
+  query parameters per the Google Tasks API specification, not in the request
+  body. This fixes an internal inconsistency with `tasks.move()` (which already
+  used query params). **Migration note:** Kanbris call sites passing `parent`
+  inside the `createTask()` body must move it to the task object (the library
+  now extracts it automatically).
+
+### Added
+
+- **COVERAGE.md** — Google Tasks API endpoint coverage matrix documenting
+  all 14 REST endpoints against the library's implementation.
+- **Network error retry test** — verifies retry count and backoff calls.
+
+---
+
 ## [0.1.0-rc.1.1] — 2026-07-31
 
 Patch release fixing the ESM publishing bug discovered during Kanbris

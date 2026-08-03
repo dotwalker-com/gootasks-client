@@ -258,11 +258,13 @@ describe('AuthenticatedFetchClient — error mapping', () => {
 // =============================================================================
 
 describe('AuthenticatedFetchClient — network errors', () => {
-  it('wraps fetch TypeError as GoogleTasksApiError NETWORK_ERROR', async () => {
+  it('retries network TypeError with backoff, then throws NETWORK_ERROR', async () => {
     const fetchFn = vi.fn().mockRejectedValue(new TypeError('fetch failed'));
+    const sleepFn = vi.fn().mockResolvedValue(undefined);
     const client = new AuthenticatedFetchClient({
       auth: authReturning(),
       fetchFn: fetchFn as unknown as typeof globalThis.fetch,
+      sleepFn,
     });
 
     try {
@@ -273,6 +275,9 @@ describe('AuthenticatedFetchClient — network errors', () => {
       expect((err as GoogleTasksApiError).code).toBe('NETWORK_ERROR');
       expect((err as GoogleTasksApiError).retryable).toBe(true);
     }
+    // Default maxRetries=3 → 1 initial + 3 retries = 4 calls
+    expect(fetchFn).toHaveBeenCalledTimes(4);
+    expect(sleepFn).toHaveBeenCalledTimes(3);
   });
 });
 

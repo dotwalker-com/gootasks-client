@@ -141,10 +141,23 @@ export class TasksApiMethods {
 
   /** Create a task. Invalidates all cached task-list pages for the list. */
   async create(taskListId: string, task: Partial<GoogleTask>): Promise<GoogleTask> {
-    const created = await this.fetch.postJson<GoogleTask>(
-      `${BASE_URL}/lists/${encodeURIComponent(taskListId)}/tasks`,
-      task
-    );
+    // Extract parent/previous — per API spec they are query params, not body fields.
+    const { parent } = task;
+    const previous = (task as { previous?: string }).previous;
+    const body = { ...task } as Record<string, unknown>;
+    delete body.parent;
+    delete body.previous;
+
+    const params = new URLSearchParams();
+    if (parent) params.append('parent', parent);
+    if (previous) params.append('previous', previous);
+
+    const query = params.toString();
+    const url = query
+      ? `${BASE_URL}/lists/${encodeURIComponent(taskListId)}/tasks?${query}`
+      : `${BASE_URL}/lists/${encodeURIComponent(taskListId)}/tasks`;
+
+    const created = await this.fetch.postJson<GoogleTask>(url, body);
     this.cache.clear(`google_tasks_${taskListId}_*`);
     return created;
   }

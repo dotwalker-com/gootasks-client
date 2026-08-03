@@ -105,8 +105,18 @@ export class AuthenticatedFetchClient {
           },
         });
       } catch (err) {
-        // Network errors: fetch() rejects with TypeError. Wrap and throw.
+        // Network errors: fetch() rejects with TypeError. Retry with backoff.
         if (err instanceof TypeError && err.message.includes('fetch')) {
+          if (attempt <= config.maxRetries) {
+            const backoffMs = calculateBackoffWithJitter(attempt, {
+              baseDelay: config.baseDelayMs,
+              maxDelay: config.maxDelayMs,
+              jitter: config.jitter,
+            });
+            await this.sleepFn(backoffMs);
+            continue;
+          }
+          // Retries exhausted — surface as a retryable network error.
           throw new GoogleTasksApiError(
             `Network error during ${operation}: ${err.message}`,
             'NETWORK_ERROR',
@@ -115,7 +125,7 @@ export class AuthenticatedFetchClient {
             { url, originalError: err.message }
           );
         }
-        // Unknown error from fetch (rare).
+        // Unknown error from fetch (rare) — throw immediately without retry.
         throw new GoogleTasksApiError(
           `Unexpected error during ${operation}: ${err instanceof Error ? err.message : String(err)}`,
           'UNKNOWN_ERROR',

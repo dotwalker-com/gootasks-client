@@ -18,7 +18,7 @@
  *     via `TasksApi.getFetchClient()` for advanced custom calls.
  */
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.0-rc.2';
 
 // =============================================================================
 // Public type surface (Phase 2)

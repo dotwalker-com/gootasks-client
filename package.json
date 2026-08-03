@@ -1,6 +1,6 @@
 {
   "name": "@dotwalker-com/gootasks-client",
-  "version": "0.1.0-rc.1.1",
+  "version": "0.1.0-rc.2",
   "description": "Browser-first TypeScript client for the Google Tasks API. Zero runtime dependencies, RFC 3339 validation, rate limiting with Retry-After, swappable cache and auth providers.",
   "type": "module",
   "license": "MIT",

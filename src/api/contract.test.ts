@@ -179,7 +179,7 @@ describe('TasksApiMethods — request contract', () => {
     expect(captured.url).toContain('maxResults=50');
   });
 
-  it('create() issues POST with task body', async () => {
+  it('create() issues POST with task body; parent/previous as query params', async () => {
     const { captured } = captureRequest('POST', '/lists/L1/tasks', {
       body: { id: 'T1', title: 'New' },
     });
@@ -189,11 +189,17 @@ describe('TasksApiMethods — request contract', () => {
       new MemoryCache()
     );
 
-    await tasks.create('L1', { title: 'New', notes: 'hello' });
+    await tasks.create('L1', { title: 'New', notes: 'hello', parent: 'P1', previous: 'S1' } as Record<string, unknown>);
 
     expect(captured.method).toBe('POST');
     expect(captured.url).toContain('/lists/L1/tasks');
-    expect(JSON.parse(captured.body ?? '{}')).toEqual({ title: 'New', notes: 'hello' });
+    expect(captured.url).toContain('parent=P1');
+    expect(captured.url).toContain('previous=S1');
+    // parent and previous must NOT be in the body — they are query params per API spec.
+    const parsedBody = JSON.parse(captured.body ?? '{}');
+    expect(parsedBody).toEqual({ title: 'New', notes: 'hello' });
+    expect(parsedBody).not.toHaveProperty('parent');
+    expect(parsedBody).not.toHaveProperty('previous');
   });
 
   it('update() issues PATCH /lists/{listId}/tasks/{taskId}', async () => {
