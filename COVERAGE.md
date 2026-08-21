@@ -1,4 +1,4 @@
-# Google Tasks API Coverage — `@dotwalker-com/gootasks-client` v0.1.0-rc.1.1
+# Google Tasks API Coverage — `@dotwalker-com/gootasks-client` v0.1.0
 
 > Comparison of every Google Tasks REST API endpoint against the npm package implementation.
 

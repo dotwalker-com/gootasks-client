@@ -9,6 +9,17 @@ Until `v1.0.0` is reached, **any minor bump MAY include breaking changes**.
 
 ---
 
+## [0.1.0] — 2026-08-21
+
+First stable release. Code-identical to `0.1.0-rc.2`; promotes the
+release-candidate line (`rc.1` → `rc.1.1` → `rc.2`) to GA after Kanbris
+dogfooding passed. Published with the default `latest` dist-tag.
+
+See `[0.1.0-rc.1]` below for the full feature set and `[0.1.0-rc.2]` for
+the latest fixes — both are consolidated into this release.
+
+---
+
 ## [0.1.0-rc.2] — 2026-08-03
 
 Correctness fixes identified during API coverage audit.
@@ -125,8 +136,6 @@ See `docs/PARITY.md` for the full matrix. Summary:
 - **No built-in auth providers** — consumers supply their own `AuthProvider`.
   Built-in GIS / google-auth-library providers deferred to v0.2.
 - **No rate-limit event emitter** — deferred to v0.2.
-- **RC tag** — published as `0.1.0-rc.1` with npm dist-tag `rc`.
-  Not promoted to `latest` / GA until Kanbris dogfooding passes.
 
 ---
 
